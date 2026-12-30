@@ -22,6 +22,7 @@ button,.button{border:1px solid #c7dce9;color:var(--ink);border-radius:9px;backg
 @media(max-width:650px){.main{padding:14px 10px 28px}.brand h1{font-size:21px}.brand-icon{width:38px;height:38px}.header{align-items:flex-start}.header-actions button{padding:7px 10px;font-size:13px}.stats{gap:5px}.stat{padding:8px}.stat strong{font-size:20px}.stat span{font-size:11px}.game{padding:11px}.settings-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.grid{gap:2px}.grid span{font-size:13px;min-height:30px}.modal{padding:18px}.modal h2{font-size:20px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 .visual-setting{grid-column:1/-1;max-width:600px;padding:10px 12px;background:#f1f8fe;border:1px solid #d7e7f3;border-radius:9px}.visual-setting label{display:flex;align-items:center;justify-content:space-between;gap:10px}.visual-setting output{font-variant-numeric:tabular-nums;color:#245c87;font-weight:750}.visual-setting input{width:100%;accent-color:#246aa3;cursor:pointer}.visual-help{display:flex;justify-content:space-between;align-items:center;gap:6px;font-size:12px}.visual-help button{min-height:28px;font-size:12px}.visual-note{font-size:12px;font-weight:400;color:var(--muted)}
+ .vcal-grid{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:4px;margin:14px 0}.vcal-grid span{min-height:44px;display:grid;place-items:center;border:1px solid #d7e5ee;border-radius:6px;background:#eaf3fa;color:#294963;font-size:17px;font-weight:700}.vcal-grid span:nth-child(4n+3),.vcal-grid span:nth-child(4n+4){background:#dcecf8}.vcal-grid span.current{background:#ffe6ab;border-color:#e7b65a;color:#624711}.vcal-control{background:#f2f8fd;border-radius:10px;padding:10px 12px;margin:14px 0}.vcal-control label{display:flex;justify-content:space-between;align-items:center;font-size:14px;font-weight:650}.vcal-control output{font-variant-numeric:tabular-nums;color:#245c87}.vcal-control input{width:100%;accent-color:#246aa3}.vcal-buttons{display:flex;justify-content:center;gap:7px;flex-wrap:wrap;margin-top:7px}.vcal-buttons button{font-size:13px;min-height:34px;padding:5px 10px}
 </style>
 </head>
 <body>
@@ -46,7 +47,7 @@ button,.button{border:1px solid #c7dce9;color:var(--ink);border-radius:9px;backg
 <label class="field">Timer<select id="timerMode"><option value="off">Untimed</option><option value="watch">Stopwatch</option><option value="60">1-minute challenge</option><option value="120">2-minute challenge</option><option value="180">3-minute challenge</option><option value="300">5-minute challenge</option></select></label>
 <label class="field">Advancement<select id="auto"><option value="yes">Automatically advance</option><option value="no">Practice selected stage</option></select></label>
 <div class="field visual-setting"><label for="visualOffset">Visual timing adjustment <output id="visualOffsetLabel" for="visualOffset">0 ms</output></label><input id="visualOffset" type="range" min="-200" max="200" step="10" value="0" aria-describedby="visualOffsetHelp"><div id="visualOffsetHelp" class="visual-help"><span>Earlier</span><button type="button" id="resetVisual" class="quiet">Reset</button><span>Later</span></div><span class="visual-note">Changes the highlight only, not your score.</span></div>
-</div><div class="setting-actions"><button id="calibrateAgain">Recalibrate</button><button id="newRhythm">Skip / generate rhythm</button><button id="tutorialAgain">Tutorial</button><button id="reset">Reset session</button></div><p class="foot" id="calibrationSummary">Timing calibration: not set. Timed challenges stay at the selected level and stage.</p></details>
+</div><div class="setting-actions"><button id="calibrateAgain">Recalibrate keyboard</button><button id="visualCalibrateAgain">Visual calibration</button><button id="newRhythm">Skip / generate rhythm</button><button id="tutorialAgain">Tutorial</button><button id="reset">Reset session</button></div><p class="foot" id="calibrationSummary">Timing calibration: not set. Timed challenges stay at the selected level and stage.</p></details>
 <p class="foot">Press and hold for the full duration of a note. Release for rests, and release then press again for separate notes. Calibration is saved on this device only.</p>
 </main>
 <div id="overlay" class="overlay" role="presentation">
@@ -168,7 +169,7 @@ let saved={};try{saved=JSON.parse(localStorage.getItem("rhythmQuestPerformer")||
 if(Number.isFinite(saved.offset))Game.calibration=Math.max(-.15,Math.min(.15,saved.offset));
 if(typeof saved.sound==="boolean")Game.sound=saved.sound;
 if(Number.isFinite(saved.visualOffset))Game.visualOffset=Math.max(-200,Math.min(200,saved.visualOffset));
-function save(){try{localStorage.setItem("rhythmQuestPerformer",JSON.stringify({offset:Game.calibration,visualOffset:Game.visualOffset,calibrated:!!saved.calibrated,sound:Game.sound,seen:!!saved.seen,calibrationSkipped:!!saved.calibrationSkipped}))}catch{}}
+function save(){try{localStorage.setItem("rhythmQuestPerformer",JSON.stringify({offset:Game.calibration,visualOffset:Game.visualOffset,calibrated:!!saved.calibrated,sound:Game.sound,seen:!!saved.seen,calibrationSkipped:!!saved.calibrationSkipped,visualCalibrated:!!saved.visualCalibrated,visualCalibrationSkipped:!!saved.visualCalibrationSkipped}))}catch{}}
 let audio=null,piano=null,master=null,noise=null,loading=null,runSeq=0,frame=0,held=null,keyboardHeld=false;
 const VF=window.Vex.Flow;
 const rendered={left:0.13,right:.97,slots:8,width:900};
@@ -231,9 +232,9 @@ function padOn(on){$("pad").classList.toggle("held",on);$("padLabel").textConten
 function clock(){return audio&&audio.state==="running"?audio.currentTime:performance.now()/1000}
 // Visual clock uses the audible output position when supported.
 // This never changes the performance/scoring clock or keyboard calibration.
-function visualClock(now){
+function visualClock(now,forceAudio=false){
  let shown=now;
- if(Game.sound&&audio&&audio.state==="running"){
+ if((Game.sound||forceAudio)&&audio&&audio.state==="running"){
   let synced=false;
   if(typeof audio.getOutputTimestamp==="function"){
    try{const ts=audio.getOutputTimestamp();
@@ -382,7 +383,7 @@ let calibrationRun=null;
 function median(a){let s=[...a].sort((a,b)=>a-b);return s.length%2?s[Math.floor(s.length/2)]:(s[s.length/2-1]+s[s.length/2])/2}
 function showCalibration(){
  stopRun();calibrationRun=null;overlay("Timing calibration","Skip calibration",'<p>Tap the spacebar with the eight metronome beats after a four-beat countoff. We will estimate your typical audio/keyboard/player timing offset.</p><div class="phase" id="calPhase">Ready to calibrate</div><div class="cal-dots" id="calDots">'+Array.from({length:8},()=>'<span></span>').join("")+'</div><div class="modal-actions"><button class="primary" id="startCalibration">Start calibration</button><button id="applyCalibration" hidden>Use calibration</button></div><p class="text-small" id="calResult">Calibration is not scored. A reliable estimate requires at least five well-matched taps.</p>');
- $("modalSkip").onclick=()=>{stopRun();calibrationRun=null;saved.calibrationSkipped=true;save();hideOverlay();readyUI()};
+ $("modalSkip").onclick=()=>{stopRun();calibrationRun=null;saved.calibrationSkipped=true;save();showVisualCalibration()};
  $("startCalibration").onclick=startCalibration;
 }
 async function startCalibration(){
@@ -410,9 +411,85 @@ function completeCalibration(){
  stopRun();master.gain.value=Game.sound?1:0;$("startCalibration").disabled=false;$("startCalibration").textContent="Try again";
  $("calPhase").textContent=clean.length>=5?"Calibration complete":"Not enough consistent taps";
  if(clean.length>=5){let offset=Math.max(-.15,Math.min(.15,median(clean)));$("calResult").textContent="Estimated timing offset: "+Math.round(offset*1000)+" ms from "+clean.length+" consistent taps. You can use this adjustment or try again.";
- $("applyCalibration").hidden=false;$("applyCalibration").onclick=()=>{Game.calibration=offset;saved.calibrated=true;saved.calibrationSkipped=false;save();hideOverlay();readyUI()};}
+ $("applyCalibration").hidden=false;$("applyCalibration").onclick=()=>{Game.calibration=offset;saved.calibrated=true;saved.calibrationSkipped=false;save();showVisualCalibration()};}
  else $("calResult").textContent="Tap along with all eight beats. Try again, or skip calibration.";
  calibrationRun=null;
+}
+// Visual calibration: compare the same output-synchronized grid with audible clicks.
+// It only changes the display offset, never the performance clock or scoring calibration.
+let visualCalState=null;
+function visualCalRefresh(){
+ let n=Game.visualOffset;
+ $("vcalOffset").value=String(n);
+ $("vcalOffsetLabel").textContent=(n>0?"+":"")+n+" ms";
+}
+function changeVisualCal(n){
+ Game.visualOffset=Math.max(-200,Math.min(200,Math.round(n/10)*10));visualCalRefresh();
+}
+function showVisualCalibration(){
+ stopRun();calibrationRun=null;visualCalState={original:Game.visualOffset,running:false};
+ const slots=["1","+","2","+","3","+","4","+"].map(x=>"<span>"+x+"</span>").join("");
+ overlay("Visual calibration","Skip visual calibration",
+ '<p>Start the metronome and watch the highlighted subdivisions. Adjust the timing until each numbered beat matches the click.</p>'+
+ '<div class="vcal-grid" id="vcalGrid">'+slots+'</div>'+
+ '<div class="phase" id="vcalPhase" aria-live="polite">Ready to synchronize</div>'+
+ '<div class="vcal-control"><label for="vcalOffset">Visual timing <output id="vcalOffsetLabel" for="vcalOffset">0 ms</output></label><input type="range" id="vcalOffset" min="-200" max="200" step="10" value="0" aria-label="Visual timing adjustment"><div class="vcal-buttons"><button type="button" id="vcalEarlier">−10 ms · Earlier</button><button type="button" id="vcalReset">Reset</button><button type="button" id="vcalLater">+10 ms · Later</button></div></div>'+
+ '<div class="modal-actions"><button id="vcalStart">Start metronome</button><button class="primary" id="vcalSave">Save calibration</button></div>'+
+ '<p class="text-small">A positive offset moves the highlight later. A negative offset moves it earlier. The metronome temporarily plays during calibration; no score is recorded.</p>');
+ $("modalSkip").onclick=()=>finishVisualCalibration(false);
+ $("vcalStart").onclick=toggleVisualMetronome;$("vcalSave").onclick=()=>finishVisualCalibration(true);
+ $("vcalOffset").oninput=()=>changeVisualCal(Number($("vcalOffset").value));
+ $("vcalEarlier").onclick=()=>changeVisualCal(Game.visualOffset-10);
+ $("vcalLater").onclick=()=>changeVisualCal(Game.visualOffset+10);
+ $("vcalReset").onclick=()=>changeVisualCal(0);
+ visualCalRefresh();
+}
+function stopVisualMetronome(){
+ stopRun();
+ if(!visualCalState)return;
+ visualCalState.running=false;
+ $("vcalStart").disabled=false;$("vcalStart").textContent="Start metronome";
+ $("vcalPhase").textContent="Metronome stopped";
+ Array.from($("vcalGrid").children).forEach(c=>c.classList.remove("current"));
+}
+async function toggleVisualMetronome(){
+ if(!visualCalState)return;
+ if(visualCalState.running){stopVisualMetronome();return}
+ stopRun();let token=runSeq;const run={kind:"visualCalibration",nodes:[]};Game.run=run;
+ $("vcalStart").disabled=true;$("vcalStart").textContent="Starting…";
+ try{if(!await ensureAudio())throw Error("Audio unavailable")}catch(e){
+   if(token!==runSeq||!visualCalState)return;
+   stopVisualMetronome();$("vcalPhase").textContent="Audio unavailable — try again or skip.";return;
+ }
+ if(token!==runSeq||!visualCalState)return;
+ master.gain.value=1;
+ const sec=60/84,begin=clock()+.20;let scheduled=0,last=-2;
+ visualCalState.running=true;$("vcalStart").disabled=false;$("vcalStart").textContent="Stop metronome";
+ $("vcalPhase").textContent="Listen and adjust the highlight";
+ const cells=Array.from($("vcalGrid").children);
+ function tick(){
+   if(token!==runSeq||!visualCalState||!visualCalState.running)return;
+   const now=clock();
+   scheduled=Math.max(scheduled,Math.floor((now-begin)/sec),0);
+   while(begin+scheduled*sec<now+.26){
+     const at=begin+scheduled*sec;
+     if(at>=now-.01)clickAt(Math.max(at,now),scheduled%4===0,run);
+     scheduled++;
+   }
+   if(run.nodes.length>24)run.nodes.splice(0,run.nodes.length-24);
+   const pos=(visualClock(now,true)-begin)*2/sec;
+   const i=pos<0?-1:Math.floor(pos)%8;
+   if(i!==last){last=i;cells.forEach((c,j)=>c.classList.toggle("current",i===j));}
+   frame=requestAnimationFrame(tick);
+ }
+ tick();
+}
+function finishVisualCalibration(use){
+ if(!visualCalState)return;
+ const original=visualCalState.original;stopRun();
+ if(use){saved.visualCalibrated=true;saved.visualCalibrationSkipped=false;}
+ else{Game.visualOffset=original;saved.visualCalibrationSkipped=true;}
+ visualCalState=null;save();hideOverlay();refreshVisualOffset();readyUI();
 }
 document.addEventListener("keydown",e=>{
  if(e.code!=="Space")return;if(Game.run&&Game.run.kind==="calibration"){e.preventDefault();if(!e.repeat)calibrationTap();return;}
@@ -425,7 +502,7 @@ $("ready").onclick=()=>runMeasure("perform");$("retry").onclick=()=>runMeasure("
 $("stop").onclick=()=>{stopRun();if(Game.graded){$("retry").hidden=false;$("replay").hidden=!Game.sound;$("next").hidden=false;phase("Playback stopped")}else{$("ready").hidden=false;$("listen").hidden=false;phase("Attempt stopped")}};
 $("next").onclick=next;$("newRhythm").onclick=()=>{if(!Game.timedOut){Game.streak=0;newMeasure()}};
 $("sound").onclick=()=>{Game.sound=!Game.sound;if(master)master.gain.value=Game.sound?1:0;save();updateHeader();$("replay").hidden=!Game.graded||!Game.sound||!!Game.run;};
-$("tutorialSkip").onclick=endTutorial;$("calibrateAgain").onclick=showCalibration;$("tutorialAgain").onclick=showTutorial;$("reset").onclick=resetSession;
+$("tutorialSkip").onclick=endTutorial;$("calibrateAgain").onclick=showCalibration;$("visualCalibrateAgain").onclick=showVisualCalibration;$("tutorialAgain").onclick=showTutorial;$("reset").onclick=resetSession;
 $("level").innerHTML=LEVELS.map((l,i)=>'<option value="'+(i+1)+'">'+(i+1)+'. '+l[0]+'</option>').join("");
 $("level").onchange=()=>{Game.level=Number($("level").value);Game.stage=1;Game.streak=0;Game.measure=generate(Game.level);readyUI()};
 $("stage").onchange=()=>{Game.stage=Number($("stage").value);Game.streak=0;readyUI()};
@@ -433,7 +510,7 @@ $("timerMode").onchange=()=>{Game.sessionStart=null;Game.timedOut=false;$("ready
 $("visualOffset").oninput=()=>{Game.visualOffset=Number($("visualOffset").value);refreshVisualOffset();save()};
 $("resetVisual").onclick=()=>{Game.visualOffset=0;refreshVisualOffset();save()};
 refreshVisualOffset();
-readyUI();if(!saved.seen)showTutorial();else if(!saved.calibrated&&!saved.calibrationSkipped)showCalibration();else hideOverlay();
+readyUI();if(!saved.seen)showTutorial();else if(!saved.calibrated&&!saved.calibrationSkipped)showCalibration();else if(!saved.visualCalibrated&&!saved.visualCalibrationSkipped)showVisualCalibration();else hideOverlay();
 // Export pure helpers for automated testing, not needed for ordinary gameplay.
 window.RhythmQuestTest={LEVELS,parsePattern,generate,mergedEvents,evaluate,rhythmInfo,Game,drawNotation};
 
