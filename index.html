@@ -427,17 +427,23 @@ function changeVisualCal(n){
  Game.visualOffset=Math.max(-200,Math.min(200,Math.round(n/10)*10));visualCalRefresh();
 }
 function showVisualCalibration(){
- stopRun();calibrationRun=null;visualCalState={original:Game.visualOffset,running:false};
+ stopRun();calibrationRun=null;visualCalState={original:Game.visualOffset,running:false,tapping:false};
  const slots=["1","+","2","+","3","+","4","+"].map(x=>"<span>"+x+"</span>").join("");
  overlay("Visual calibration","Skip visual calibration",
- '<p>Start the metronome and watch the highlighted subdivisions. Adjust the timing until each numbered beat matches the click.</p>'+
+  '<p>Tap the spacebar with the numbered visual beats to estimate a timing adjustment, or listen to the metronome and adjust the highlight manually.</p>'+
  '<div class="vcal-grid" id="vcalGrid">'+slots+'</div>'+
  '<div class="phase" id="vcalPhase" aria-live="polite">Ready to synchronize</div>'+
  '<div class="vcal-control"><label for="vcalOffset">Visual timing <output id="vcalOffsetLabel" for="vcalOffset">0 ms</output></label><input type="range" id="vcalOffset" min="-200" max="200" step="10" value="0" aria-label="Visual timing adjustment"><div class="vcal-buttons"><button type="button" id="vcalEarlier">−10 ms · Earlier</button><button type="button" id="vcalReset">Reset</button><button type="button" id="vcalLater">+10 ms · Later</button></div></div>'+
- '<div class="modal-actions"><button id="vcalStart">Start metronome</button><button class="primary" id="vcalSave">Save calibration</button></div>'+
+  '<div class="modal-actions"><button id="vcalTap" class="primary">Tap to calibrate</button><button id="vcalStart">Start metronome</button><button id="vcalSave">Save calibration</button></div>'+
+ '<p id="vcalTapHelp" class="text-small"></p><button id="vcalKeyboard" hidden>Calibrate keyboard first</button>'+
  '<p class="text-small">A positive offset moves the highlight later. A negative offset moves it earlier. The metronome temporarily plays during calibration; no score is recorded.</p>');
  $("modalSkip").onclick=()=>finishVisualCalibration(false);
  $("vcalStart").onclick=toggleVisualMetronome;$("vcalSave").onclick=()=>finishVisualCalibration(true);
+ $("vcalTap").onclick=startVisualTapCalibration;
+ $("vcalTap").disabled=!saved.calibrated;
+ $("vcalKeyboard").hidden=!!saved.calibrated;
+ $("vcalKeyboard").onclick=()=>{Game.visualOffset=visualCalState.original;visualCalState=null;stopRun();showCalibration()};
+ $("vcalTapHelp").textContent=saved.calibrated?"Tap to calibrate compares your silent visual taps with your audio keyboard calibration. Tap only 1, 2, 3 and 4, not the + subdivisions.":"Complete the keyboard calibration to use automatic visual tap matching. Manual adjustment is available now.";
  $("vcalOffset").oninput=()=>changeVisualCal(Number($("vcalOffset").value));
  $("vcalEarlier").onclick=()=>changeVisualCal(Game.visualOffset-10);
  $("vcalLater").onclick=()=>changeVisualCal(Game.visualOffset+10);
@@ -484,6 +490,74 @@ async function toggleVisualMetronome(){
  }
  tick();
 }
+// Compare each user's median audio timing offset to their median silent visual tap offset.
+// This is a perceptual alignment estimate, not an independent hardware-latency measurement.
+function visualTapSuggestion(baseOffset,audioOffset,rawTaps){
+ if(!rawTaps.length)return null;
+ const center=median(rawTaps),consistent=rawTaps.filter(t=>Math.abs(t-center)<=.10);
+ if(consistent.length<5)return null;
+ const visual=median(consistent),rawAdjustment=baseOffset+(audioOffset-visual)*1000;
+ const offset=Math.max(-200,Math.min(200,Math.round(rawAdjustment/10)*10));
+ return {offset,visual,count:consistent.length,limited:Math.abs(rawAdjustment)>200};
+}
+function lockVisualTapControls(on){
+ for(const id of ["vcalStart","vcalSave","vcalOffset","vcalEarlier","vcalLater","vcalReset"])$(id).disabled=on;
+ $("vcalTap").disabled=on||!saved.calibrated;
+}
+async function startVisualTapCalibration(){
+ if(!visualCalState||!saved.calibrated||visualCalState.tapping)return;
+ stopRun();visualCalState.running=false;visualCalState.tapping=true;
+ const token=runSeq,run={kind:"visualCalibrationTap",nodes:[],taps:new Map(),baseOffset:Game.visualOffset,sec:60/84};Game.run=run;
+ lockVisualTapControls(true);$("vcalStart").textContent="Start metronome";
+ $("vcalTap").textContent="Tap with the beats";
+ $("vcalPhase").textContent="Preparing visual countoff…";
+ $("vcalTapHelp").textContent="No audio will play. After four visual countoff beats, tap the spacebar on the eight numbered beats.";
+ $("modalSkip").focus();
+ try{if(!await ensureAudio())throw Error("Audio unavailable")}catch(e){
+   if(token!==runSeq||!visualCalState)return;
+   stopRun();visualCalState.tapping=false;lockVisualTapControls(false);$("vcalTap").textContent="Try tap calibration again";
+   $("vcalPhase").textContent="Audio clock unavailable — use manual adjustment.";return;
+ }
+ if(token!==runSeq||!visualCalState)return;
+ // Silent clicks keep the audio processing timeline active while the student follows visual cues only.
+ master.gain.value=0;
+ run.begin=clock()+.20;run.tapAt=run.begin+4*run.sec;run.end=run.tapAt+8*run.sec;
+ for(let i=0;i<12;i++)clickAt(run.begin+i*run.sec,i%4===0,run);
+ let last=-2;const cells=Array.from($("vcalGrid").children);
+ function tick(){
+  if(token!==runSeq||!visualCalState||!visualCalState.tapping)return;
+  const shown=visualClock(clock(),true),pos=(shown-run.begin)*2/run.sec;
+  if(shown>=run.end){completeVisualTapCalibration(run);return;}
+  const i=pos<0?-1:Math.floor(pos)%8;
+  if(i!==last){last=i;cells.forEach((c,j)=>c.classList.toggle("current",i===j));}
+  if(shown<run.begin)$("vcalPhase").textContent="Get ready…";
+  else if(shown<run.tapAt)$("vcalPhase").textContent="Visual countoff · "+Math.min(4,1+Math.floor((shown-run.begin)/run.sec))+" / 4";
+  else $("vcalPhase").textContent="Tap numbered beats · "+run.taps.size+" / 8";
+  frame=requestAnimationFrame(tick);
+ }
+ tick();
+}
+function visualCalibrationTap(){
+ const run=Game.run;if(!run||run.kind!=="visualCalibrationTap"||!run.tapAt)return;
+ const now=clock(),shown=visualClock(now,true),elapsed=shown-run.tapAt,i=Math.round(elapsed/run.sec),near=Math.abs(elapsed-i*run.sec);
+ if(i<0||i>=8||near>.28)return;
+ const raw=now-(run.tapAt+i*run.sec);
+ const prior=run.taps.get(i);
+ if(!prior||near<prior.near)run.taps.set(i,{raw,near});
+}
+function completeVisualTapCalibration(run){
+ const suggestion=visualTapSuggestion(run.baseOffset,Game.calibration,[...run.taps.values()].map(t=>t.raw));
+ stopRun();visualCalState.tapping=false;lockVisualTapControls(false);
+ $("vcalTap").textContent="Try tap calibration again";$("vcalStart").textContent="Start metronome";
+ Array.from($("vcalGrid").children).forEach(c=>c.classList.remove("current"));
+ if(suggestion){
+  changeVisualCal(suggestion.offset);$("vcalPhase").textContent="Suggested offset: "+(suggestion.offset>0?"+":"")+suggestion.offset+" ms";
+  $("vcalTapHelp").textContent="Estimated from "+suggestion.count+" consistent taps. "+(suggestion.limited?"The adjustment reached the ±200 ms limit. ":"")+"Start the metronome to check the result, adjust if needed, then save.";
+ }else{
+  $("vcalPhase").textContent="Not enough consistent taps";
+  $("vcalTapHelp").textContent="Try again, tapping only the numbered beats after the four-beat countoff, or adjust the visual timing manually.";
+ }
+}
 function finishVisualCalibration(use){
  if(!visualCalState)return;
  const original=visualCalState.original;stopRun();
@@ -492,10 +566,10 @@ function finishVisualCalibration(use){
  visualCalState=null;save();hideOverlay();refreshVisualOffset();readyUI();
 }
 document.addEventListener("keydown",e=>{
- if(e.code!=="Space")return;if(Game.run&&Game.run.kind==="calibration"){e.preventDefault();if(!e.repeat)calibrationTap();return;}
+ if(e.code!=="Space")return;if(Game.run&&Game.run.kind==="visualCalibrationTap"){e.preventDefault();if(!e.repeat)visualCalibrationTap();return;}if(Game.run&&Game.run.kind==="calibration"){e.preventDefault();if(!e.repeat)calibrationTap();return;}
  if(!Game.run||Game.run.kind!=="perform")return;e.preventDefault();if(!e.repeat&&!keyboardHeld){keyboardHeld=true;press()}
 },true);
-document.addEventListener("keyup",e=>{if(e.code!=="Space")return;if(Game.run&&["calibration","perform"].includes(Game.run.kind))e.preventDefault();keyboardHeld=false;release()},true);
+document.addEventListener("keyup",e=>{if(e.code!=="Space")return;if(Game.run&&["calibration","perform","visualCalibrationTap"].includes(Game.run.kind))e.preventDefault();keyboardHeld=false;release()},true);
 $("pad").addEventListener("pointerdown",e=>{if(Game.run?.kind==="perform"){e.preventDefault();$("pad").setPointerCapture(e.pointerId);press()}});
 $("pad").addEventListener("pointerup",release);$("pad").addEventListener("pointercancel",release);window.addEventListener("blur",()=>{keyboardHeld=false;release()});
 $("ready").onclick=()=>runMeasure("perform");$("retry").onclick=()=>runMeasure("perform");$("listen").onclick=()=>{if(Game.sound)runMeasure("listen");else phase("Turn sound on to listen.")};$("replay").onclick=()=>runMeasure("listen");
@@ -512,7 +586,7 @@ $("resetVisual").onclick=()=>{Game.visualOffset=0;refreshVisualOffset();save()};
 refreshVisualOffset();
 readyUI();if(!saved.seen)showTutorial();else if(!saved.calibrated&&!saved.calibrationSkipped)showCalibration();else if(!saved.visualCalibrated&&!saved.visualCalibrationSkipped)showVisualCalibration();else hideOverlay();
 // Export pure helpers for automated testing, not needed for ordinary gameplay.
-window.RhythmQuestTest={LEVELS,parsePattern,generate,mergedEvents,evaluate,rhythmInfo,Game,drawNotation};
+window.RhythmQuestTest={LEVELS,parsePattern,generate,mergedEvents,evaluate,rhythmInfo,Game,drawNotation,visualTapSuggestion};
 
 </script>
 </body>
