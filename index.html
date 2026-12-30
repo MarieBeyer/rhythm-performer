@@ -23,11 +23,41 @@ button,.button{border:1px solid #c7dce9;color:var(--ink);border-radius:9px;backg
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 .visual-setting{grid-column:1/-1;max-width:600px;padding:10px 12px;background:#f1f8fe;border:1px solid #d7e7f3;border-radius:9px}.visual-setting label{display:flex;align-items:center;justify-content:space-between;gap:10px}.visual-setting output{font-variant-numeric:tabular-nums;color:#245c87;font-weight:750}.visual-setting input{width:100%;accent-color:#246aa3;cursor:pointer}.visual-help{display:flex;justify-content:space-between;align-items:center;gap:6px;font-size:12px}.visual-help button{min-height:28px;font-size:12px}.visual-note{font-size:12px;font-weight:400;color:var(--muted)}
  .vcal-grid{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:4px;margin:14px 0}.vcal-grid span{min-height:44px;display:grid;place-items:center;border:1px solid #d7e5ee;border-radius:6px;background:#eaf3fa;color:#294963;font-size:17px;font-weight:700}.vcal-grid span:nth-child(4n+3),.vcal-grid span:nth-child(4n+4){background:#dcecf8}.vcal-grid span.current{background:#ffe6ab;border-color:#e7b65a;color:#624711}.vcal-control{background:#f2f8fd;border-radius:10px;padding:10px 12px;margin:14px 0}.vcal-control label{display:flex;justify-content:space-between;align-items:center;font-size:14px;font-weight:650}.vcal-control output{font-variant-numeric:tabular-nums;color:#245c87}.vcal-control input{width:100%;accent-color:#246aa3}.vcal-buttons{display:flex;justify-content:center;gap:7px;flex-wrap:wrap;margin-top:7px}.vcal-buttons button{font-size:13px;min-height:34px;padding:5px 10px}
+/* Compact display uses a narrower engraving viewBox rather than shrinking the 900px desktop staff. */
+#engraving{width:100%;min-width:0}#engraving svg{max-width:100%;height:auto;display:block}
+.touch-cal-pad{width:100%;min-height:62px;margin:8px 0;background:#eaf5fc;border:2px solid #b4d3e8;border-radius:12px;touch-action:manipulation;user-select:none;font-weight:750;color:#245c87}.touch-cal-pad:active{background:#d5eaf9}
+body.mobile-view .main{max-width:760px;padding:10px 8px 24px}
+body.mobile-view .header{gap:7px;align-items:center;flex-wrap:wrap}
+body.mobile-view .brand{gap:7px}body.mobile-view .brand-icon{width:33px;height:33px;font-size:18px}
+body.mobile-view .brand h1{font-size:20px}body.mobile-view .brand p{font-size:11px;margin:2px 0}
+body.mobile-view .header-actions{gap:4px}body.mobile-view .header-actions button{min-height:36px;padding:6px 9px;font-size:12px}
+body.mobile-view .toprow{margin-top:10px;gap:5px;font-size:13px}
+body.mobile-view .level-label{gap:5px}body.mobile-view .meter{padding:3px 7px}
+body.mobile-view .stats{gap:4px;margin:7px 0}body.mobile-view .stat{padding:5px 6px;border-radius:7px}
+body.mobile-view .stat span{font-size:10px}body.mobile-view .stat strong{font-size:18px}
+body.mobile-view .game{padding:9px;border-radius:11px}
+body.mobile-view .gamehead{margin-bottom:3px;gap:5px}body.mobile-view .gamehead h2{font-size:15px}body.mobile-view .stage-name{font-size:11px}
+body.mobile-view .stage-bars{width:88px;height:5px}
+body.mobile-view .notation{overflow:visible}body.mobile-view .grid{gap:1px}
+body.mobile-view .grid span{font-size:12px;min-height:27px;padding:1px;border-radius:3px}
+body.mobile-view .phase{font-size:14px;min-height:36px;padding:7px;margin:8px 0}
+body.mobile-view .pad{min-height:80px;border-radius:10px}
+body.mobile-view .pad strong{font-size:19px;letter-spacing:1px}
+body.mobile-view .pad small{font-size:11px}
+body.mobile-view .actions{gap:5px;margin-top:7px}body.mobile-view .actions button{font-size:13px;padding:8px;min-height:42px}
+body.mobile-view .result{margin-top:8px}body.mobile-view .event{font-size:12px;padding:5px 0}
+body.mobile-view .settings{margin-top:10px;padding:9px}body.mobile-view .settings-grid{gap:8px;grid-template-columns:repeat(2,minmax(0,1fr))}
+body.mobile-view .setting-actions button{font-size:12px;padding:8px}
+body.mobile-view .foot{font-size:11px;margin:6px 0}
+body.mobile-view .overlay{padding:8px}body.mobile-view .modal{padding:15px}
+body.mobile-view .modal h2{font-size:20px}body.mobile-view .modal .skip{min-width:0;font-size:12px;padding:8px}
+.intro-examples{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:12px 0}.intro-example{background:#f7fbff;border:1px solid #d8e7f2;border-radius:10px;padding:8px 10px}.intro-example.wide{grid-column:1/-1}.intro-example strong{display:block;color:#245c87;font-size:14px}.intro-example .intro-value{font-size:14px;font-weight:700;color:var(--ink)}.intro-example p{margin:4px 0;font-size:12px;line-height:1.4}.intro-notation{background:white;border:1px solid #e4edf3;border-radius:6px;overflow:hidden;margin:5px 0}.intro-notation svg{display:block;width:100%;height:auto}.intro-tip{padding:9px 11px;background:#e5f1fa;color:#335b78;border-radius:8px;font-size:13px;margin:10px 0}.intro-bottom{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.intro-bottom .primary{flex:1}.intro-bottom .quiet{font-size:12px}.intro-lead{font-size:14px;margin:12px 0!important}
+@media(max-width:420px){.intro-examples{gap:5px}.intro-example{padding:6px}.intro-example strong,.intro-example .intro-value{font-size:13px}.intro-example p{font-size:11px}}
 </style>
 </head>
 <body>
 <main class="main">
-<header class="header"><div class="brand"><div class="brand-icon" aria-hidden="true">♫</div><div><h1>Rhythm Quest</h1><p>Rhythm Performer</p></div></div><div class="header-actions"><button id="tutorialSkip" class="skip" hidden>Skip Tutorial</button><button id="sound" class="sound-on" aria-pressed="true">Sound on</button></div></header>
+<header class="header"><div class="brand"><div class="brand-icon" aria-hidden="true">♫</div><div><h1>Rhythm Quest</h1><p>Rhythm Performer</p></div></div><div class="header-actions"><button id="tutorialSkip" class="skip" hidden>Skip Tutorial</button><button id="layoutToggle" aria-pressed="false">Mobile view</button><button id="sound" class="sound-on" aria-pressed="true">Sound on</button></div></header>
 <div class="toprow"><div class="level-label"><b id="levelTitle">Level 1 · Quarter notes and rests</b><span class="meter" id="meter">4/4</span></div><span class="status" id="sessionTimer" hidden></span></div>
 <section class="stats" aria-label="Progress"><div class="stat"><span>Score</span><strong id="score">0</strong></div><div class="stat"><span>Accuracy</span><strong id="accuracy">—</strong></div><div class="stat"><span>Streak</span><strong id="streak">0 / 3</strong></div><div class="stat"><span>Measure</span><strong id="measure">1</strong></div></section>
 <section class="game">
@@ -35,7 +65,7 @@ button,.button{border:1px solid #c7dce9;color:var(--ink);border-radius:9px;backg
 <div class="notation" id="notation"><div id="engraving"></div><div class="cursor" id="cursor" hidden></div></div>
 <div class="grid" id="grid"></div>
 <div class="phase" id="phase" role="status" aria-live="polite">Ready to perform</div>
-<div class="pad" id="pad" role="button" tabindex="0" aria-label="Press and hold the spacebar to perform a note"><strong>SPACEBAR</strong><small id="padLabel">Press and hold to play</small></div>
+<div class="pad" id="pad" role="button" tabindex="0" aria-label="Press and hold the spacebar to perform a note"><strong id="padTitle">SPACEBAR</strong><small id="padLabel">Press and hold to play</small></div>
 <div class="actions"><button id="ready" class="primary">Ready — count me in</button><button id="listen">Listen first</button><button id="stop" hidden>Stop</button><button id="retry" hidden>Try again</button><button id="replay" hidden>Hear correct rhythm</button><button id="next" class="primary" hidden>Next rhythm</button></div>
 <div class="result" id="result" aria-live="polite"></div>
 </section>
@@ -46,9 +76,11 @@ button,.button{border:1px solid #c7dce9;color:var(--ink);border-radius:9px;backg
 <label class="field">Timing tolerance<select id="tolerance"><option value="0.2" selected>Beginner</option><option value="0.12">Intermediate</option><option value="0.075">Advanced</option></select></label>
 <label class="field">Timer<select id="timerMode"><option value="off">Untimed</option><option value="watch">Stopwatch</option><option value="60">1-minute challenge</option><option value="120">2-minute challenge</option><option value="180">3-minute challenge</option><option value="300">5-minute challenge</option></select></label>
 <label class="field">Advancement<select id="auto"><option value="yes">Automatically advance</option><option value="no">Practice selected stage</option></select></label>
+<label class="field">Display layout<select id="layoutMode"><option value="auto">Automatic (recommended)</option><option value="mobile">Mobile — full measure</option><option value="standard">Standard</option></select></label>
+<label class="field">Level introductions<select id="introMode"><option value="on">On — introduce new levels</option><option value="off">Off</option></select></label>
 <div class="field visual-setting"><label for="visualOffset">Visual timing adjustment <output id="visualOffsetLabel" for="visualOffset">0 ms</output></label><input id="visualOffset" type="range" min="-200" max="200" step="10" value="0" aria-describedby="visualOffsetHelp"><div id="visualOffsetHelp" class="visual-help"><span>Earlier</span><button type="button" id="resetVisual" class="quiet">Reset</button><span>Later</span></div><span class="visual-note">Changes the highlight only, not your score.</span></div>
-</div><div class="setting-actions"><button id="calibrateAgain">Recalibrate keyboard</button><button id="visualCalibrateAgain">Visual calibration</button><button id="newRhythm">Skip / generate rhythm</button><button id="tutorialAgain">Tutorial</button><button id="reset">Reset session</button></div><p class="foot" id="calibrationSummary">Timing calibration: not set. Timed challenges stay at the selected level and stage.</p></details>
-<p class="foot">Press and hold for the full duration of a note. Release for rests, and release then press again for separate notes. Calibration is saved on this device only.</p>
+</div><div class="setting-actions"><button id="calibrateAgain">Recalibrate keyboard</button><button id="visualCalibrateAgain">Visual calibration</button><button id="newRhythm">Skip / generate rhythm</button><button id="reviewIntro">Review note values</button><button id="tutorialAgain">Tutorial</button><button id="reset">Reset session</button></div><p class="foot" id="calibrationSummary">Timing calibration: not set. Timed challenges stay at the selected level and stage.</p></details>
+<p class="foot">Hold the spacebar or on-screen pad for the full duration of a note. Release for rests, and release then press again for separate notes. Calibration is saved on this device only.</p>
 </main>
 <div id="overlay" class="overlay" role="presentation">
 <section class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
@@ -164,15 +196,38 @@ const ok = delta >= -earlyRelease && delta <= lateRelease;
  let correct=rows.filter(x=>x.ok).length;
  return {rows,extras,correct,total:rows.length,ratio:correct/rows.length,perfect:correct===rows.length&&extras===0,attack,release};
 }
-const Game={level:1,stage:1,measure:generate(1),number:1,score:0,correct:0,total:0,attempts:0,streak:0,best:0,calibration:0,visualOffset:0,graded:false,demo:false,sound:true,run:null,sessionStart:null,timedOut:false,firstLaunch:true};
+const Game={level:1,stage:1,measure:generate(1),number:1,score:0,correct:0,total:0,attempts:0,streak:0,best:0,calibration:0,visualOffset:0,layout:"auto",introsEnabled:true,graded:false,demo:false,sound:true,run:null,sessionStart:null,timedOut:false,firstLaunch:true};
 let saved={};try{saved=JSON.parse(localStorage.getItem("rhythmQuestPerformer")||"{}")}catch{}
 if(Number.isFinite(saved.offset))Game.calibration=Math.max(-.15,Math.min(.15,saved.offset));
 if(typeof saved.sound==="boolean")Game.sound=saved.sound;
+if(["auto","mobile","standard"].includes(saved.layout))Game.layout=saved.layout;
+if(typeof saved.introsEnabled==="boolean")Game.introsEnabled=saved.introsEnabled;
 if(Number.isFinite(saved.visualOffset))Game.visualOffset=Math.max(-200,Math.min(200,saved.visualOffset));
-function save(){try{localStorage.setItem("rhythmQuestPerformer",JSON.stringify({offset:Game.calibration,visualOffset:Game.visualOffset,calibrated:!!saved.calibrated,sound:Game.sound,seen:!!saved.seen,calibrationSkipped:!!saved.calibrationSkipped,visualCalibrated:!!saved.visualCalibrated,visualCalibrationSkipped:!!saved.visualCalibrationSkipped}))}catch{}}
+function save(){try{localStorage.setItem("rhythmQuestPerformer",JSON.stringify({offset:Game.calibration,visualOffset:Game.visualOffset,layout:Game.layout,introsEnabled:Game.introsEnabled,calibrated:!!saved.calibrated,sound:Game.sound,seen:!!saved.seen,calibrationSkipped:!!saved.calibrationSkipped,visualCalibrated:!!saved.visualCalibrated,visualCalibrationSkipped:!!saved.visualCalibrationSkipped}))}catch{}}
 let audio=null,piano=null,master=null,noise=null,loading=null,runSeq=0,frame=0,held=null,keyboardHeld=false;
 const VF=window.Vex.Flow;
 const rendered={left:0.13,right:.97,slots:8,width:900};
+function isMobileLayout(){
+ if(Game.layout==="mobile")return true;if(Game.layout==="standard")return false;
+ return window.innerWidth<=740||(window.innerWidth<=1100&&typeof matchMedia==="function"&&matchMedia("(pointer: coarse)").matches);
+}
+function applyLayout(repaint=false){
+ const mobile=isMobileLayout();document.body.classList.toggle("mobile-view",mobile);
+ $("layoutMode").value=Game.layout;$("layoutToggle").textContent=mobile?"Standard view":"Mobile view";$("layoutToggle").setAttribute("aria-pressed",String(mobile));
+ $("padTitle").textContent=mobile?"TAP & HOLD":"SPACEBAR";
+ $("pad").setAttribute("aria-label",mobile?"Touch and hold to play a note, or use the spacebar":"Press and hold the spacebar to perform a note");
+ if(repaint){
+  const colors=Array.from($("grid").children).map(c=>["correct","incorrect","current"].filter(x=>c.classList.contains(x)));
+  drawNotation();
+  Array.from($("grid").children).forEach((c,i)=>{if(colors[i])c.classList.add(...colors[i])});
+ }
+}
+function layoutWidth(mobile,info,available){
+ // Dense sixteenth-note measures need more engraving space; scale everything proportionally to fit.
+ if(!mobile)return 900;
+ const minimum=info.slots>=12?480:info.slots>=8?395:335;
+ return Math.max(minimum,Math.min(700,available||minimum));
+}
 function rhythmInfo(m=Game.measure){
  const compound=m.meter==="6/8",beatUnits=compound?6:4,beats=m.total/beatUnits;
  let step=(Game.level>=12&&Game.level<=14||m.events.some(n=>n.d%2===1))?1:2;
@@ -185,13 +240,13 @@ function countLabel(i,info){
  return info.compound?["+","a"][j-1]:info.step===1?["e","+","a"][j-1]:"+";
 }
 function drawNotation(){
- const m=Game.measure,info=rhythmInfo(m),W=900,H=145;
+ const m=Game.measure,info=rhythmInfo(m),mobile=isMobileLayout(),available=$("engraving").clientWidth||Math.max(300,window.innerWidth-36),W=layoutWidth(mobile,info,available),H=mobile?124:145;
  $("engraving").innerHTML="";
  try{
   const renderer=new VF.Renderer($("engraving"),VF.Renderer.Backends.SVG);renderer.resize(W,H);
-  const context=renderer.getContext();const stave=new VF.Stave(10,15,W-20);
+  const context=renderer.getContext();const stave=new VF.Stave(10,mobile?5:15,W-20);
   stave.setBegBarType(VF.Barline.type.NONE);stave.addTimeSignature(m.meter);stave.setContext(context).draw();
-  let x0=Math.max(95,stave.getNoteStartX()+15),x1=W-30;rendered.left=x0/W;rendered.right=x1/W;rendered.slots=info.slots;
+  let x0=Math.max(mobile?56:95,stave.getNoteStartX()+(mobile?7:15)),x1=W-(mobile?16:30);rendered.left=x0/W;rendered.right=x1/W;rendered.slots=info.slots;
   const data=m.events.map(e=>{
    const fullRest=e.rest&&e.d===m.total;
    const dur=fullRest?"w":{16:"w",12:"hd",8:"h",6:"qd",4:"q",2:"8",1:"16"}[e.d];
@@ -201,21 +256,21 @@ function drawNotation(){
   });
   let voice=new VF.Voice({num_beats:+m.meter[0],beat_value:+m.meter[2]}).setMode(VF.Voice.Mode.SOFT);voice.addTickables(data);
   let beams=VF.Beam.generateBeams(data,{groups:[new VF.Fraction(info.compound?3:1,info.compound?8:4)],beam_rests:false,maintain_stem_directions:true});
-  new VF.Formatter().joinVoices([voice]).format([voice],W-130);
+  new VF.Formatter().joinVoices([voice]).format([voice],W-(mobile?75:130));
   data.forEach((n,i)=>{
     n.setStave(stave);const e=m.events[i],x=e.rest&&e.d===m.total?(x0+x1)/2:x0+(e.start+info.step/2)*(x1-x0)/m.total;
     let tc=n.getTickContext();let current=n.getNoteHeadBeginX()+n.getGlyphWidth()/2;tc.setX(tc.getX()+x-current);
   });
   voice.draw(context,stave);beams.forEach(b=>b.setContext(context).draw());
   data.forEach((n,i)=>{if(m.events[i].tie&&i>0)new VF.StaveTie({first_note:data[i-1],last_note:n,first_indices:[0],last_indices:[0]}).setContext(context).draw()});
-  let svg=$("engraving").querySelector("svg");svg.setAttribute("viewBox","0 0 "+W+" "+H);svg.setAttribute("width","100%");svg.setAttribute("height","auto");svg.setAttribute("role","img");svg.setAttribute("aria-label",m.meter+" rhythm notation");
+  let svg=$("engraving").querySelector("svg");svg.setAttribute("viewBox","0 0 "+W+" "+H);svg.setAttribute("width","100%");svg.setAttribute("height",String(H));svg.style.width="100%";svg.style.height="auto";svg.setAttribute("preserveAspectRatio","xMidYMid meet");svg.setAttribute("role","img");svg.setAttribute("aria-label",m.meter+" rhythm notation");
  }catch(e){console.error(e);$("engraving").textContent="Notation could not render. Please reload or select another rhythm.";}
  $("grid").style.marginLeft=(100*rendered.left)+"%";$("grid").style.marginRight=(100*(1-rendered.right))+"%";
  $("grid").style.gridTemplateColumns="repeat("+info.slots+",minmax(0,1fr))";$("grid").hidden=Game.stage>=3;
  $("grid").innerHTML=Array.from({length:info.slots},(_,i)=>'<span class="'+(Math.floor(i/info.perBeat)%2?"alternate":"")+'">'+(Game.stage===1?countLabel(i,info):"·")+"</span>").join("");
  $("cursor").hidden=true;
 }
-function required(){return Game.stage===4?5:3}
+function required(){return 3}
 function updateHeader(){
  $("levelTitle").textContent=Game.demo?"Tutorial · Practice measure":"Level "+Game.level+" · "+LEVELS[Game.level-1][0];
  $("meter").textContent=Game.measure.meter;$("stageTitle").textContent="Stage "+Game.stage+" · "+STAGES[Game.stage-1];$("stageDesc").textContent=DESCS[Game.stage-1];
@@ -228,7 +283,7 @@ function updateHeader(){
  $("tutorialSkip").hidden=!Game.demo;$("settings").hidden=Game.demo;
 }
 function phase(t,cls=""){$("phase").textContent=t;$("phase").className="phase "+cls}
-function padOn(on){$("pad").classList.toggle("held",on);$("padLabel").textContent=on?"Held — release to stop":"Press and hold to play"}
+function padOn(on){$("pad").classList.toggle("held",on);$("padLabel").textContent=on?"Held — release to stop":isMobileLayout()?"Touch and hold to play · keyboard also works":"Press and hold to play"}
 function clock(){return audio&&audio.state==="running"?audio.currentTime:performance.now()/1000}
 // Visual clock uses the audible output position when supported.
 // This never changes the performance/scoring clock or keyboard calibration.
@@ -361,10 +416,11 @@ function finishRun(run){
 }
 function next(){
  if(Game.demo){return endTutorial()}
+ const previousLevel=Game.level;
  if(Game.streak>=required()&&$("auto").value==="yes"&&["off","watch"].includes($("timerMode").value)){
   if(Game.stage<4){Game.stage++;Game.streak=0;}else if(Game.level<16){Game.level++;Game.stage=1;Game.streak=0;}else{Game.streak=0;}
  }
- newMeasure();
+ newMeasure();if(Game.level!==previousLevel)showLevelIntro();
 }
 function resetSession(){
  stopRun();Game.score=Game.correct=Game.total=Game.attempts=Game.streak=Game.best=0;Game.number=1;Game.timedOut=false;Game.sessionStart=null;$("next").disabled=$("ready").disabled=$("retry").disabled=false;updateTimer();Game.measure=generate(Game.level);readyUI();
@@ -372,8 +428,103 @@ function resetSession(){
 function overlay(title,skip,body){$("overlay").hidden=false;$("modalTitle").textContent=title;$("modalSkip").textContent=skip;$("modalBody").innerHTML=body;$("modalSkip").focus();}
 function hideOverlay(){$("overlay").hidden=true}
 let tutorialReturn=null;
+// Brief, first-visit note-value introductions. All examples are original basic exercises.
+const LEVEL_INTROS=[
+ {lead:"A quarter note or quarter rest lasts one beat in 4/4.",tip:"Count 1 + 2 + 3 + 4 +. Keep counting through notes and rests.",examples:[
+  {name:"Quarter note",value:"1 beat",text:"Press and hold for one beat.",a:[4]},
+  {name:"Quarter rest",value:"1 beat of silence",text:"Release and count one beat.",a:[-4]}]},
+ {lead:"Half notes and half rests last two beats in 4/4.",tip:"A half note uses four eighth-note subdivisions, but is articulated only once.",examples:[
+  {name:"Half note",value:"2 beats",text:"Hold through 1 + 2 +.",a:[8]},
+  {name:"Half rest",value:"2 beats of silence",text:"Remain silent through both beats.",a:[-8]}]},
+ {lead:"A whole note fills four beats. A whole-measure rest fills an entire measure of silence.",tip:"A whole rest hangs below the fourth staff line; a half rest sits above the third line.",examples:[
+  {name:"Whole note",value:"4 beats",text:"Hold for 1 + 2 + 3 + 4 +.",a:[16]},
+  {name:"Whole-measure rest",value:"4 beats in 4/4",text:"Stay silent for the whole measure.",a:[-16],meter:"4/4"}]},
+ {lead:"Combine the note and rest values you already know.",tip:"In 4/4, all durations in each measure add up to four beats.",examples:[
+  {name:"Quarter note",value:"1 beat",a:[4]},
+  {name:"Half note",value:"2 beats",a:[8]},
+  {name:"Whole note",value:"4 beats",a:[16]},
+  {name:"Half rest",value:"2 beats of silence",a:[-8]}]},
+ {lead:"3/4 has three quarter-note beats in each measure. The quarter note still receives one beat.",tip:"Count 1 + 2 + 3 +, then start the next measure. A half note still lasts two beats.",examples:[
+  {name:"A measure of 3/4",value:"3 beats",a:[4,4,4],meter:"3/4",wide:true},
+  {name:"Half note and quarter rest",value:"2 + 1 beats",a:[8,-4],meter:"3/4",wide:true}]},
+ {lead:"A dot adds half of the original note’s value. A dotted half note lasts three beats.",tip:"In 3/4, a full-measure rest is written as a whole rest and lasts three beats.",examples:[
+  {name:"Dotted half note",value:"3 beats",text:"Hold through 1 + 2 + 3 +.",a:[12],meter:"3/4"},
+  {name:"Whole-measure rest",value:"3 beats in 3/4",text:"Count all three beats silently.",a:[-12],meter:"3/4"}]},
+ {lead:"Watch the time signature before starting. The number of beats changes, but note values do not.",tip:"A quarter note is one beat in either 3/4 or 4/4. A whole-measure rest fills the meter shown.",examples:[
+  {name:"3/4",value:"3 beats per measure",a:[12],meter:"3/4",wide:true},
+  {name:"4/4",value:"4 beats per measure",a:[16],meter:"4/4",wide:true}]},
+ {lead:"Two eighth notes fit into one quarter-note beat. Each lasts half a beat.",tip:"Articulate on the beat number and again on +. Release and press for each new note.",examples:[
+  {name:"Paired eighth notes",value:"1 beat total",text:"Count 1 +.",a:[2,2]},
+  {name:"Quarter note",value:"1 beat",text:"One articulation across both subdivisions.",a:[4]}]},
+ {lead:"An individual eighth note or eighth rest lasts half of one beat.",tip:"An eighth rest occupies one subdivision. Continue counting while silent.",examples:[
+  {name:"Eighth note",value:"½ beat",a:[2]},
+  {name:"Eighth rest",value:"½ beat of silence",a:[-2]},
+  {name:"Eighth rest followed by a note",value:"1 beat total",a:[-2,2],wide:true,text:"Rest on 1, play on +."}]},
+ {lead:"Combine all the note and rest values you have learned.",tip:"Count every subdivision, whether you play, sustain, or rest.",examples:[
+  {name:"Mixed rhythm in 3/4",value:"3 beats",a:[2,2,8],meter:"3/4",wide:true},
+  {name:"Mixed rhythm in 4/4",value:"4 beats",a:[4,2,-2,8],meter:"4/4",wide:true}]},
+ {lead:"A dotted quarter note lasts one and a half beats.",tip:"The dotted quarter occupies three eighth-note subdivisions. The following eighth note often begins on the + of beat 2.",examples:[
+  {name:"Dotted quarter",value:"1½ beats",text:"Start on 1; sustain through + and 2.",a:[6]},
+  {name:"Dotted quarter + eighth",value:"2 beats total",text:"Hold for 1 + 2; play again on the last +.",a:[6,2]}]},
+ {lead:"Four sixteenth notes fit inside one beat. Each lasts one quarter of a beat.",tip:"Count 1 e + a. Apply the same subdivision to notes and rests.",examples:[
+  {name:"Sixteenth note",value:"¼ beat",a:[1]},
+  {name:"Sixteenth rest",value:"¼ beat of silence",a:[-1]},
+  {name:"Four sixteenth notes",value:"1 beat total",a:[1,1,1,1],wide:true}]},
+ {lead:"Eighth notes last two sixteenth-note subdivisions; sixteenths last one.",tip:"Keep 1 e + a steady even when note lengths change.",examples:[
+  {name:"Eighth + two sixteenths",value:"1 beat",a:[2,1,1],text:"Articulate on 1, +, and a."},
+  {name:"Two sixteenths + eighth",value:"1 beat",a:[1,1,2],text:"Articulate on 1, e, and +."}]},
+ {lead:"A tie joins two notes into one sustained sound. Syncopation shifts an articulation away from the main beat.",tip:"Hold through the tied note without pressing again. Keep subdividing through syncopated rhythms.",examples:[
+  {name:"Tied quarter notes",value:"2 beats, 1 attack",a:[4,"4t"]},
+  {name:"Syncopated rhythm",value:"Eighth + quarter + eighth",a:[2,4,2],text:"The quarter note begins on the + of beat 1."}]},
+ {lead:"2/4 has two quarter-note beats per measure.",tip:"Count 1 + 2 + (or 1 e + a 2 e + a for sixteenths). The countoff gives two beats.",examples:[
+  {name:"A measure of 2/4",value:"2 beats",a:[4,4],meter:"2/4",wide:true},
+  {name:"Half note",value:"2 beats",a:[8],meter:"2/4",wide:true}]},
+ {lead:"6/8 contains six eighth notes, usually grouped into two dotted-quarter beats.",tip:"Count 1 + a 2 + a. Each numbered beat is divided into three equal eighth-note subdivisions.",examples:[
+  {name:"Six eighth notes in 6/8",value:"2 compound beats",a:[2,2,2,2,2,2],meter:"6/8",wide:true},
+  {name:"Two dotted quarter notes",value:"1 compound beat each",a:[6,6],meter:"6/8",wide:true}]}
+];
+let introSeen=new Set();
+function renderIntroExample(host,example){
+ const W=example.wide?370:205,H=115,meter=example.meter||"4/4",a=example.a;
+ const total=a.reduce((s,v)=>s+Math.abs(parseInt(v,10)),0),compound=meter==="6/8";
+ const renderer=new VF.Renderer(host,VF.Renderer.Backends.SVG);renderer.resize(W,H);
+ const ctx=renderer.getContext(),stave=new VF.Stave(6,4,W-12);
+ stave.setBegBarType(VF.Barline.type.NONE);
+ if(example.meter)stave.addTimeSignature(meter);else stave.setEndBarType(VF.Barline.type.NONE);
+ stave.setContext(ctx).draw();
+ const data=a.map(v=>{
+  const num=parseInt(v,10),d=Math.abs(num),rest=num<0,fullRest=rest&&!!example.meter&&d===units(meter);
+  const dur=fullRest?"w":{16:"w",12:"hd",8:"h",6:"qd",4:"q",2:"8",1:"16"}[d];
+  const n=new VF.StaveNote({keys:[fullRest?"d/5":rest?"b/4":"g/4"],duration:dur+(rest?"r":""),stem_direction:1,align_center:fullRest});
+  if(!rest&&(d===6||d===12))VF.Dot.buildAndAttach([n],{all:true});return n;
+ });
+ const voice=new VF.Voice({num_beats:+meter[0],beat_value:+meter[2]}).setMode(VF.Voice.Mode.SOFT);
+ voice.addTickables(data);
+ const beams=VF.Beam.generateBeams(data,{groups:[new VF.Fraction(compound?3:1,compound?8:4)],beam_rests:false,maintain_stem_directions:true});
+ new VF.Formatter().joinVoices([voice]).format([voice],W-50);
+ const left=stave.getNoteStartX()+9,right=W-20;
+ let at=0;
+ data.forEach((n,i)=>{n.setStave(stave);const d=Math.abs(parseInt(a[i],10)),desired=a.length===1?(left+right)/2:left+(at/total)*(right-left-10)+10;const tc=n.getTickContext();tc.setX(tc.getX()+desired-(n.getNoteHeadBeginX()+n.getGlyphWidth()/2));at+=d;});
+ voice.draw(ctx,stave);beams.forEach(b=>b.setContext(ctx).draw());
+ data.forEach((n,i)=>{if(i>0&&String(a[i]).endsWith("t"))new VF.StaveTie({first_note:data[i-1],last_note:n,first_indices:[0],last_indices:[0]}).setContext(ctx).draw()});
+ const svg=host.querySelector("svg");svg.setAttribute("viewBox","0 0 "+W+" "+H);svg.setAttribute("width","100%");svg.setAttribute("height",String(H));svg.style.width="100%";svg.style.height="auto";svg.setAttribute("role","img");svg.setAttribute("aria-label",example.name);
+}
+function showLevelIntro(force=false){
+ if(Game.demo||Game.run||(!force&&(!Game.introsEnabled||introSeen.has(Game.level))))return false;
+ const level=Game.level,intro=LEVEL_INTROS[level-1];if(!intro)return false;
+ introSeen.add(level);
+ const examples=intro.examples.map((e,i)=>'<div class="intro-example'+(e.wide?' wide':'')+'"><strong>'+e.name+'</strong><div class="intro-notation" id="introEx'+i+'"></div><div class="intro-value">'+e.value+'</div>'+(e.text?'<p>'+e.text+'</p>':'')+'</div>').join("");
+ overlay("Level "+level+" · "+LEVELS[level-1][0],"Skip introduction",
+ '<p class="intro-lead">'+intro.lead+'</p><div class="intro-examples">'+examples+'</div><div class="intro-tip">'+intro.tip+'</div>'+
+ '<div class="intro-bottom"><button id="introContinue" class="primary">Continue</button><button id="introDisable" class="quiet">Turn off introductions</button></div>');
+ intro.examples.forEach((e,i)=>{try{renderIntroExample($("introEx"+i),e)}catch(err){console.warn("Example rendering unavailable",err);$("introEx"+i).hidden=true}});
+ const dismiss=()=>{hideOverlay();$("ready").focus()};
+ $("modalSkip").onclick=dismiss;$("introContinue").onclick=dismiss;
+ $("introDisable").onclick=()=>{Game.introsEnabled=false;$("introMode").value="off";save();dismiss()};
+ return true;
+}
 function showTutorial(){
- tutorialReturn={level:Game.level,stage:Game.stage,measure:Game.measure,number:Game.number};stopRun();overlay("How to perform","Skip Tutorial",'<p>Perform the rhythm after the metronome countoff. You will hear a piano note while the spacebar is held.</p><div class="steps"><div class="step"><b>Play</b><span>Press the spacebar at the start of a note.</span></div><div class="step"><b>Sustain</b><span>Keep holding for the entire duration.</span></div><div class="step"><b>Rest</b><span>Release the spacebar and count silently.</span></div><div class="step"><b>New note</b><span>Release and press again for a new articulation.</span></div></div><div class="modal-actions"><button class="primary" id="tryTutorial">Try one practice measure</button></div><p class="text-small">This practice is not scored. You can skip at any time.</p>');
+ tutorialReturn={level:Game.level,stage:Game.stage,measure:Game.measure,number:Game.number};stopRun();overlay("How to perform","Skip Tutorial",'<p>Perform the rhythm after the metronome countoff. You will hear a piano note while the spacebar or on-screen performance pad is held.</p><div class="steps"><div class="step"><b>Play</b><span>Press the spacebar or touch the performance pad at the start of a note.</span></div><div class="step"><b>Sustain</b><span>Keep holding for the entire duration.</span></div><div class="step"><b>Rest</b><span>Release the spacebar and count silently.</span></div><div class="step"><b>New note</b><span>Release and press again for a new articulation.</span></div></div><div class="modal-actions"><button class="primary" id="tryTutorial">Try one practice measure</button></div><p class="text-small">This practice is not scored. You can skip at any time.</p>');
  $("modalSkip").onclick=endTutorial;$("tryTutorial").onclick=()=>{hideOverlay();Game.demo=true;$("ready").disabled=$("retry").disabled=$("next").disabled=false;Game.level=1;Game.stage=1;Game.measure=parsePattern("4/4",[4,-4,4,4]);readyUI();};
 }
 function endTutorial(){
@@ -382,16 +533,16 @@ function endTutorial(){
 let calibrationRun=null;
 function median(a){let s=[...a].sort((a,b)=>a-b);return s.length%2?s[Math.floor(s.length/2)]:(s[s.length/2-1]+s[s.length/2])/2}
 function showCalibration(){
- stopRun();calibrationRun=null;overlay("Timing calibration","Skip calibration",'<p>Tap the spacebar with the eight metronome beats after a four-beat countoff. We will estimate your typical audio/keyboard/player timing offset.</p><div class="phase" id="calPhase">Ready to calibrate</div><div class="cal-dots" id="calDots">'+Array.from({length:8},()=>'<span></span>').join("")+'</div><div class="modal-actions"><button class="primary" id="startCalibration">Start calibration</button><button id="applyCalibration" hidden>Use calibration</button></div><p class="text-small" id="calResult">Calibration is not scored. A reliable estimate requires at least five well-matched taps.</p>');
+ stopRun();calibrationRun=null;overlay("Timing calibration","Skip calibration",'<p>Tap the spacebar or on-screen tap pad with the eight metronome beats after a four-beat countoff. We will estimate your typical audio/keyboard/player timing offset.</p><div class="phase" id="calPhase">Ready to calibrate</div><div class="cal-dots" id="calDots">'+Array.from({length:8},()=>'<span></span>').join("")+'</div><button class="touch-cal-pad" id="calTouchPad" disabled>Tap on the beat</button><div class="modal-actions"><button class="primary" id="startCalibration">Start calibration</button><button id="applyCalibration" hidden>Use calibration</button></div><p class="text-small" id="calResult">Calibration is not scored. A reliable estimate requires at least five well-matched taps.</p>');
  $("modalSkip").onclick=()=>{stopRun();calibrationRun=null;saved.calibrationSkipped=true;save();showVisualCalibration()};
- $("startCalibration").onclick=startCalibration;
+ $("startCalibration").onclick=startCalibration;bindCalibrationPad("calTouchPad",calibrationTap);
 }
 async function startCalibration(){
  stopRun();let token=runSeq;let run={kind:"calibration",nodes:[]};Game.run=run;$("startCalibration").disabled=true;$("applyCalibration").hidden=true;
  try{if(!await ensureAudio())throw Error("Audio unavailable")}catch(e){stopRun();$("calResult").textContent="Audio is unavailable. Skip calibration and use visual practice."; $("startCalibration").disabled=false;return}
  if(token!==runSeq)return;
  master.gain.value=1;let sec=60/84,begin=clock()+.18,at=begin+4*sec;
- calibrationRun={start:at,sec,taps:new Map(),active:true};run.start=begin;
+ calibrationRun={start:at,sec,taps:new Map(),active:true};run.start=begin;$("calTouchPad").disabled=false;
  for(let i=0;i<12;i++)clickAt(begin+i*sec,i%4===0,run);
  function tick(){
   if(token!==runSeq||!calibrationRun)return;const now=clock();
@@ -408,7 +559,7 @@ function calibrationTap(){
 }
 function completeCalibration(){
  let taps=[...calibrationRun.taps.values()],center=taps.length?median(taps):0,clean=taps.filter(t=>Math.abs(t-center)<=.10);calibrationRun.active=false;
- stopRun();master.gain.value=Game.sound?1:0;$("startCalibration").disabled=false;$("startCalibration").textContent="Try again";
+ stopRun();master.gain.value=Game.sound?1:0;$("calTouchPad").disabled=true;$("startCalibration").disabled=false;$("startCalibration").textContent="Try again";
  $("calPhase").textContent=clean.length>=5?"Calibration complete":"Not enough consistent taps";
  if(clean.length>=5){let offset=Math.max(-.15,Math.min(.15,median(clean)));$("calResult").textContent="Estimated timing offset: "+Math.round(offset*1000)+" ms from "+clean.length+" consistent taps. You can use this adjustment or try again.";
  $("applyCalibration").hidden=false;$("applyCalibration").onclick=()=>{Game.calibration=offset;saved.calibrated=true;saved.calibrationSkipped=false;save();showVisualCalibration()};}
@@ -430,16 +581,16 @@ function showVisualCalibration(){
  stopRun();calibrationRun=null;visualCalState={original:Game.visualOffset,running:false,tapping:false};
  const slots=["1","+","2","+","3","+","4","+"].map(x=>"<span>"+x+"</span>").join("");
  overlay("Visual calibration","Skip visual calibration",
-  '<p>Tap the spacebar with the numbered visual beats to estimate a timing adjustment, or listen to the metronome and adjust the highlight manually.</p>'+
+  '<p>Tap the spacebar or on-screen pad with the numbered visual beats to estimate a timing adjustment, or listen to the metronome and adjust the highlight manually.</p>'+
  '<div class="vcal-grid" id="vcalGrid">'+slots+'</div>'+
- '<div class="phase" id="vcalPhase" aria-live="polite">Ready to synchronize</div>'+
+  '<div class="phase" id="vcalPhase" aria-live="polite">Ready to synchronize</div><button class="touch-cal-pad" id="vcalTouchPad" hidden disabled>Tap numbered beats</button>'+
  '<div class="vcal-control"><label for="vcalOffset">Visual timing <output id="vcalOffsetLabel" for="vcalOffset">0 ms</output></label><input type="range" id="vcalOffset" min="-200" max="200" step="10" value="0" aria-label="Visual timing adjustment"><div class="vcal-buttons"><button type="button" id="vcalEarlier">−10 ms · Earlier</button><button type="button" id="vcalReset">Reset</button><button type="button" id="vcalLater">+10 ms · Later</button></div></div>'+
   '<div class="modal-actions"><button id="vcalTap" class="primary">Tap to calibrate</button><button id="vcalStart">Start metronome</button><button id="vcalSave">Save calibration</button></div>'+
  '<p id="vcalTapHelp" class="text-small"></p><button id="vcalKeyboard" hidden>Calibrate keyboard first</button>'+
  '<p class="text-small">A positive offset moves the highlight later. A negative offset moves it earlier. The metronome temporarily plays during calibration; no score is recorded.</p>');
  $("modalSkip").onclick=()=>finishVisualCalibration(false);
  $("vcalStart").onclick=toggleVisualMetronome;$("vcalSave").onclick=()=>finishVisualCalibration(true);
- $("vcalTap").onclick=startVisualTapCalibration;
+ $("vcalTap").onclick=startVisualTapCalibration;bindCalibrationPad("vcalTouchPad",visualCalibrationTap);
  $("vcalTap").disabled=!saved.calibrated;
  $("vcalKeyboard").hidden=!!saved.calibrated;
  $("vcalKeyboard").onclick=()=>{Game.visualOffset=visualCalState.original;visualCalState=null;stopRun();showCalibration()};
@@ -522,6 +673,7 @@ async function startVisualTapCalibration(){
  // Silent clicks keep the audio processing timeline active while the student follows visual cues only.
  master.gain.value=0;
  run.begin=clock()+.20;run.tapAt=run.begin+4*run.sec;run.end=run.tapAt+8*run.sec;
+ $("vcalTouchPad").hidden=false;$("vcalTouchPad").disabled=false;
  for(let i=0;i<12;i++)clickAt(run.begin+i*run.sec,i%4===0,run);
  let last=-2;const cells=Array.from($("vcalGrid").children);
  function tick(){
@@ -547,7 +699,7 @@ function visualCalibrationTap(){
 }
 function completeVisualTapCalibration(run){
  const suggestion=visualTapSuggestion(run.baseOffset,Game.calibration,[...run.taps.values()].map(t=>t.raw));
- stopRun();visualCalState.tapping=false;lockVisualTapControls(false);
+ stopRun();visualCalState.tapping=false;lockVisualTapControls(false);$("vcalTouchPad").hidden=true;$("vcalTouchPad").disabled=true;
  $("vcalTap").textContent="Try tap calibration again";$("vcalStart").textContent="Start metronome";
  Array.from($("vcalGrid").children).forEach(c=>c.classList.remove("current"));
  if(suggestion){
@@ -563,7 +715,12 @@ function finishVisualCalibration(use){
  const original=visualCalState.original;stopRun();
  if(use){saved.visualCalibrated=true;saved.visualCalibrationSkipped=false;}
  else{Game.visualOffset=original;saved.visualCalibrationSkipped=true;}
- visualCalState=null;save();hideOverlay();refreshVisualOffset();readyUI();
+ visualCalState=null;save();hideOverlay();refreshVisualOffset();readyUI();showLevelIntro();
+}
+function bindCalibrationPad(id,handler){
+ const pad=$(id);
+ pad.addEventListener("pointerdown",e=>{if(!pad.disabled&&(e.isPrimary!==false)&&e.button===0){e.preventDefault();handler()}});
+ pad.addEventListener("click",e=>{if(e.detail===0&&!pad.disabled)handler()}); // keyboard/accessibility activation
 }
 document.addEventListener("keydown",e=>{
  if(e.code!=="Space")return;if(Game.run&&Game.run.kind==="visualCalibrationTap"){e.preventDefault();if(!e.repeat)visualCalibrationTap();return;}if(Game.run&&Game.run.kind==="calibration"){e.preventDefault();if(!e.repeat)calibrationTap();return;}
@@ -578,15 +735,20 @@ $("next").onclick=next;$("newRhythm").onclick=()=>{if(!Game.timedOut){Game.strea
 $("sound").onclick=()=>{Game.sound=!Game.sound;if(master)master.gain.value=Game.sound?1:0;save();updateHeader();$("replay").hidden=!Game.graded||!Game.sound||!!Game.run;};
 $("tutorialSkip").onclick=endTutorial;$("calibrateAgain").onclick=showCalibration;$("visualCalibrateAgain").onclick=showVisualCalibration;$("tutorialAgain").onclick=showTutorial;$("reset").onclick=resetSession;
 $("level").innerHTML=LEVELS.map((l,i)=>'<option value="'+(i+1)+'">'+(i+1)+'. '+l[0]+'</option>').join("");
-$("level").onchange=()=>{Game.level=Number($("level").value);Game.stage=1;Game.streak=0;Game.measure=generate(Game.level);readyUI()};
+$("level").onchange=()=>{Game.level=Number($("level").value);Game.stage=1;Game.streak=0;Game.measure=generate(Game.level);readyUI();showLevelIntro()};
 $("stage").onchange=()=>{Game.stage=Number($("stage").value);Game.streak=0;readyUI()};
+$("introMode").value=Game.introsEnabled?"on":"off";$("introMode").onchange=()=>{Game.introsEnabled=$("introMode").value==="on";save()};
+$("reviewIntro").onclick=()=>showLevelIntro(true);
+$("layoutToggle").onclick=()=>{Game.layout=isMobileLayout()?"standard":"mobile";applyLayout(true);save();if(!held)padOn(false)};
+$("layoutMode").onchange=()=>{Game.layout=$("layoutMode").value;applyLayout(true);save();if(!held)padOn(false)};
+let layoutResizeTimer=0;window.addEventListener("resize",()=>{clearTimeout(layoutResizeTimer);layoutResizeTimer=setTimeout(()=>{applyLayout(true);if(!held)padOn(false)},120)});
 $("timerMode").onchange=()=>{Game.sessionStart=null;Game.timedOut=false;$("ready").disabled=$("retry").disabled=$("next").disabled=false;updateTimer()};
 $("visualOffset").oninput=()=>{Game.visualOffset=Number($("visualOffset").value);refreshVisualOffset();save()};
 $("resetVisual").onclick=()=>{Game.visualOffset=0;refreshVisualOffset();save()};
-refreshVisualOffset();
-readyUI();if(!saved.seen)showTutorial();else if(!saved.calibrated&&!saved.calibrationSkipped)showCalibration();else if(!saved.visualCalibrated&&!saved.visualCalibrationSkipped)showVisualCalibration();else hideOverlay();
+refreshVisualOffset();applyLayout();
+readyUI();if(!saved.seen)showTutorial();else if(!saved.calibrated&&!saved.calibrationSkipped)showCalibration();else if(!saved.visualCalibrated&&!saved.visualCalibrationSkipped)showVisualCalibration();else{hideOverlay();showLevelIntro()}
 // Export pure helpers for automated testing, not needed for ordinary gameplay.
-window.RhythmQuestTest={LEVELS,parsePattern,generate,mergedEvents,evaluate,rhythmInfo,Game,drawNotation,visualTapSuggestion};
+window.RhythmQuestTest={LEVELS,parsePattern,generate,mergedEvents,evaluate,rhythmInfo,Game,drawNotation,visualTapSuggestion,isMobileLayout,layoutWidth,applyLayout,LEVEL_INTROS,showLevelIntro,renderIntroExample};
 
 </script>
 </body>
