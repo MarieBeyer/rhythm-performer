@@ -147,7 +147,9 @@ function evaluate(measure,strokes,unitSec,tolerance){
    let idx=-1,dist=Infinity;
    strokes.forEach((s,i)=>{if(!matched.has(i)&&Math.abs(s.on-start)<dist){idx=i;dist=Math.abs(s.on-start)}});
    if(idx<0||dist>attack){rows.push({...e,ok:false,msg:"Missed or mistimed attack"});continue;}
-   matched.add(idx);let delta=strokes[idx].off-end;const ok=Math.abs(delta)<=release;
+   matched.add(idx);let delta=strokes[idx].off-end;const earlyRelease = Math.min(tolerance + 0.18, dur * 0.50);
+const lateRelease = Math.min(tolerance + 0.12, dur * 0.45);
+const ok = delta >= -earlyRelease && delta <= lateRelease;
    rows.push({...e,ok,msg:ok?"Correct attack and duration":delta<0?"Released too early":"Held too long",offset:Math.round((strokes[idx].on-start)*1000)});
  }
  // Unmatched presses invalidate the corresponding event; avoid double-counting an existing error.
@@ -291,7 +293,7 @@ async function runMeasure(kind){
   else if(p<0)phase("Countoff · "+Math.min(info.beats,1+Math.floor((now-run.start)/sec))+" / "+info.beats,"count");
   else if(now<run.end){if(!run.timerStarted&&kind==="perform"&&!Game.demo){run.timerStarted=true;beginTimer()}let i=Math.min(info.slots-1,Math.floor(p/unitSec/info.step));
    phase((kind==="listen"?"Listening":"Perform")+(Game.stage===1?" · "+countLabel(i,info):""),"perform");highlight(p/unitSec,info);}
-  else if(kind==="perform"&&now<run.end+Math.max(.24,run.tol+.07)){phase("Release","perform");resetHighlight()}
+  else if(kind==="perform"&&now<run.end+Math.max(.24,run.tol+.12)){phase("Release","perform");resetHighlight()}
   else{if(kind==="perform")finishRun(run);else{stopRun();if(Game.graded){$("replay").hidden=!Game.sound;$("next").hidden=false;$("retry").hidden=false;phase("Playback complete")}else{$("ready").hidden=false;$("listen").hidden=!Game.sound;phase("Ready to perform")}}return}
   frame=requestAnimationFrame(tick);
  }
